@@ -44,7 +44,7 @@ python3 -m http.server 8000 --directory docs
 
 Open [localhost](http://localhost:8000). Run the tests with Node.js 22 or later using `node --test`. No build or package installation is required.
 
-For GitHub Pages, select **Deploy from a branch** and the **/docs** folder on the branch containing the site.
+For GitHub Pages, select **Deploy from a branch** and the **/docs** folder on the branch containing the site. The custom domain in [docs/CNAME](docs/CNAME) is [roll-to-pick.maizy.dev](https://roll-to-pick.maizy.dev/).
 
 ## Credits
 
