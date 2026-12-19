@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101113" />
+    <title>RollToPick</title>
+    <link rel="icon" href="cube.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap line">
+        <h1><img src="cube.svg" alt="" width="34" height="38" />RollTo<span>Pick</span></h1>
+        <small id="unsaved" hidden>Unsaved</small>
+      </div>
+    </header>
+    <main class="wrap">
+      <p class="intro">
+        Roll real dice or flip a coin, then enter what you get. RollToPick uses only those results
+        to generate a random number, pick an item, or shuffle a list.
+      </p>
+      <section class="source">
+        <h2><b>01</b> Choose dice</h2>
+        <div id="dice"></div>
+      </section>
+      <div class="columns">
+        <div class="stack">
+          <section>
+            <h2><b>02</b> Choose a mode</h2>
+            <div id="modes"></div>
+            <div id="bounds">
+              <label>From<input id="from" type="text" value="1" autocomplete="off" /></label>
+              <span>→</span>
+              <label>To<input id="to" type="text" value="100" autocomplete="off" /></label>
+            </div>
+            <label id="list" hidden
+              >One item per line<textarea
+                id="items"
+                rows="5"
+                placeholder="Pizza&#10;Sushi&#10;Ramen"
+              ></textarea>
+            </label>
+            <p id="error" role="alert"></p>
+          </section>
+          <section>
+            <div class="line">
+              <h2><b>03</b> Enter rolls</h2>
+              <button id="again">↻ Roll again</button>
+            </div>
+            <p id="hint"></p>
+            <div id="rolls"></div>
+            <div id="answer" hidden>
+              <small>Result</small>
+              <output id="result"></output>
+              <div class="actions">
+                <button id="copy">Copy result</button><button id="proof">Copy proof</button>
+              </div>
+              <p id="notice" role="status"></p>
+              <textarea id="manual" hidden readonly aria-label="Copy manually"></textarea>
+            </div>
+          </section>
+        </div>
+        <section class="math">
+          <div class="line">
+            <h2><i>ƒx</i> Roll math</h2>
+            <small id="count"></small>
+          </div>
+          <div id="stats" aria-live="polite"></div>
+          <div id="formula"></div>
+        </section>
+      </div>
+      <footer>All calculations assume fair dice and independent rolls.</footer>
+    </main>
+  </body>
+</html>
